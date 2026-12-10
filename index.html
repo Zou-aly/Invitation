@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ravo & Zoaly – 10 ans d’amour et de grâce</title>
+<meta name="claude:search" content="Invitation web animée pour les 10 ans de mariage de Ravo et Zoaly, le 6 février 2027 à Dreffeac. Défilement avec rideau de soie, programme, compte à rebours, histoire du couple, musique romantique et réponse par WhatsApp. Palette beige et cuivre, style faire-part de luxe.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+:root{--bg:#e3dacb;--paper:#d9cdb9;--card:#f1ece3;--ink:#4a3a2c;--cu:#8b5e3c;--gold:#b08a52;--mute:#8a7866;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;overflow-x:hidden;text-align:center}
+body.lock{overflow:hidden;height:100vh}
+canvas#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:0 20px 90px}
+section{padding:56px 0 20px}
+.lab{font-size:13px;letter-spacing:.28em;color:var(--mute);text-transform:uppercase}
+.script{font-style:italic;font-weight:400;color:var(--cu)}
+h2{font-weight:400;font-size:38px;margin:6px 0 4px;color:var(--ink)}
+.bar{width:46px;height:2px;background:var(--cu);margin:6px auto 26px}
+.sep{display:flex;align-items:center;gap:10px;margin:36px auto;max-width:300px}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.6}
+.sep i{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s ease}
+.rv.on{opacity:1;transform:none}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:linear-gradient(#e9e0d2,#d6cab5);display:flex;align-items:center;justify-content:center;transition:opacity 1.2s ease,visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+.silk{position:absolute;top:0;left:0;right:0;height:100%;z-index:2;background:repeating-linear-gradient(97deg,rgba(120,90,50,.13) 0,rgba(255,255,255,.34) 26px,rgba(255,255,255,0) 52px,rgba(120,90,50,.1) 84px,rgba(255,255,255,.22) 110px),linear-gradient(#f6eedf,#e3d6bd);filter:drop-shadow(0 22px 22px rgba(110,80,40,.35));transition:transform 3s cubic-bezier(.55,.05,.3,1)}
+.silk::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V10C175 40 150 44 125 20C100 -4 75 8 50 34C25 50 10 30 0 14Z' fill='%23e3d6bd'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#intro.up .silk{transform:translateY(-135%)}
+#silk{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.hello{position:absolute;top:12vh;left:0;right:0;z-index:3;pointer-events:none;transition:opacity 1s}
+.hello .script{font-size:42px;line-height:1.2}
+#intro.up .hello{opacity:0}
+#intro{cursor:pointer}
+.cardf{position:relative;z-index:1;margin-top:22vh;width:min(78vw,340px);aspect-ratio:3/4;background:linear-gradient(#d3c5ad,#c8b99f);box-shadow:0 30px 50px rgba(90,65,35,.3),inset 0 0 40px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.cardf::before{content:"";position:absolute;inset:14px;border:2px solid var(--gold)}
+.cardf::after{content:"";position:absolute;inset:22px;border:1px solid var(--gold)}
+@keyframes show{to{opacity:1}}
+.cardf>div{padding:30px 24px;opacity:0;transition:opacity 1.6s 1.4s}
+#intro.up .cardf>div{opacity:1}
+.cardf .n{font-size:44px;line-height:1.05;margin:8px 0}
+.cardf .d{letter-spacing:.3em;font-size:14px;color:var(--cu)}
+#open{position:absolute;bottom:9vh;left:50%;transform:translateX(-50%);background:var(--cu);color:#fff;border:0;border-radius:40px;padding:14px 34px;font:inherit;font-size:18px;letter-spacing:.06em;cursor:pointer;z-index:5;transition:opacity .6s;box-shadow:0 8px 20px rgba(110,70,35,.35)}
+#intro.up #open{opacity:0;pointer-events:none}
+#open:focus-visible,.btn:focus-visible,#mus:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* cards */
+.card{background:var(--card);border-radius:26px;padding:34px 26px;border:1px solid rgba(176,138,82,.35);box-shadow:0 14px 34px rgba(120,90,50,.12)}
+.med{width:46px;height:46px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle at 35% 30%,#c79a68,#8b5e3c);box-shadow:0 0 0 5px rgba(176,138,82,.25)}
+.nm{font-size:50px;line-height:1.05;margin:2px 0}
+.small{font-size:16px;color:var(--mute)}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;text-align:left}
+.prog div{padding:16px 0;border-top:1px solid rgba(176,138,82,.45)}
+.prog .full{grid-column:1/-1}
+.pill{display:inline-block;background:#d5c4aa;color:var(--cu);border-radius:20px;padding:1px 12px;font-size:15px;letter-spacing:.08em}
+.prog h3{font-weight:500;font-size:23px;margin:6px 0 2px}
+.prog p{margin:0;font-style:italic;font-size:16px;color:var(--mute);line-height:1.35}
+.cd{font-size:92px;line-height:1;color:var(--cu);font-weight:400;margin:6px 0 0}
+.clock{letter-spacing:.2em;color:var(--mute)}
+.btn{display:inline-block;background:var(--cu);color:#fff;border:0;border-radius:40px;padding:13px 34px;font:inherit;font-size:19px;text-decoration:none;cursor:pointer;box-shadow:0 8px 18px rgba(110,70,35,.28)}
+/* story */
+.st{background:var(--card);border-radius:20px;padding:20px 22px;margin:18px 0;width:88%;text-align:left;box-shadow:0 10px 26px rgba(120,90,50,.12)}
+.st:nth-child(even){margin-left:auto;text-align:right}
+.st small{display:block;font-size:13px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.st h3{font-weight:500;font-size:24px;margin:2px 0 4px}
+.st p{margin:0;font-style:italic;color:var(--mute);font-size:17px;line-height:1.4}
+.verse{font-size:21px;font-style:italic;color:var(--cu);margin:30px 14px}
+/* rsvp */
+input[type=text]{width:100%;font:inherit;font-size:19px;padding:10px 4px;border:0;border-bottom:1px solid var(--gold);background:transparent;color:var(--ink);text-align:center;margin:6px 0 20px;border-radius:0}
+.step{display:flex;justify-content:center;align-items:center;gap:22px;margin:8px 0 26px}
+.step button{width:42px;height:42px;border-radius:50%;border:1px solid var(--cu);background:transparent;color:var(--cu);font-size:24px;line-height:1;cursor:pointer}
+.step b{font-size:34px;font-weight:400;min-width:40px}
+#mus{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--cu);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 18px rgba(110,70,35,.35)}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.silk{animation-duration:.01s}}
+</style>
+</head>
+<body class="lock">
+
+<div id="intro">
+  <div class="cardf"><div>
+    <div class="lab">Célébrons ensemble</div>
+    <div class="n script">Ravo</div><div class="script">&amp;</div><div class="n script">Zoaly</div>
+    <div class="d">06 · 02 · 2027</div>
+  </div></div>
+  <canvas id="silk"></canvas>
+  <div class="hello"><div class="lab" id="hl">Cher invité</div><div class="script" id="hs">vous êtes invité</div><div class="small" id="hx" style="display:none">vous êtes conviés</div></div>
+  <button id="open" type="button">Touchez pour ouvrir</button>
+</div>
+
+<canvas id="dust"></canvas>
+<button id="mus" type="button" aria-label="Activer ou couper la musique">♪</button>
+
+<main>
+  <section class="rv">
+    <div class="card">
+      <div class="med"></div>
+      <div class="lab">Avec leur fille</div>
+      <div class="nm script">Ravo</div>
+      <div class="small">et</div>
+      <div class="nm script">Zoaly</div>
+      <p class="script" style="font-size:21px;margin:18px 0">Dix ans d’amour et de grâce. Nous vous invitons à rendre gloire à Dieu avec nous, et à renouveler nos vœux devant ceux que nous aimons.</p>
+      <div class="sep" style="margin:20px auto"><i></i></div>
+      <div class="lab">Samedi 6 février 2027</div>
+      <div class="lab" style="margin-top:6px">Dreffeac</div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 class="script">Le programme</h2><div class="bar"></div>
+    <div class="prog">
+      <div><span class="pill">16h00</span><h3>Célébration religieuse</h3><p>Action de grâce et renouvellement des vœux</p></div>
+      <div><span class="pill">18h00</span><h3>Apéritif</h3><p>Un moment de retrouvailles</p></div>
+      <div class="full" style="text-align:center"><span class="pill">19h00</span><h3>Dîner festif et dansant</h3><p>Jusqu’à l’aube</p></div>
+    </div>
+  </section>
+
+  <div class="sep rv"><i></i></div>
+
+  <section class="rv">
+    <h2 class="script">Plus que</h2><div class="bar"></div>
+    <div class="cd" id="days">–</div>
+    <div class="lab">jours</div>
+    <div class="clock" id="clock"></div>
+    <p class="script" style="font-size:21px">Nous avons hâte de vous voir.</p>
+  </section>
+
+  <div class="sep rv"><i></i></div>
+
+  <section class="rv">
+    <h2 class="script">Le lieu</h2><div class="bar"></div>
+    <div style="font-size:34px;color:var(--cu)" class="script">Dreffeac</div>
+    <p class="small">Le lieu exact sera communiqué prochainement.</p>
+  </section>
+
+  <div class="sep rv"><i></i></div>
+
+  <section>
+    <div class="rv"><h2 class="script">Notre histoire</h2><div class="bar"></div>
+    <p class="small" style="margin-top:-8px">Une histoire écrite par le temps et guidée par Dieu.</p></div>
+
+    <div class="st rv"><small>Les années d’enfance</small><h3>Bien avant l’amour</h3><p>Deux familles liées par une belle amitié, deux grands-mères unies pour la vie. Des chemins qui se croisaient sans que rien ne laisse deviner la suite.</p></div>
+    <div class="st rv"><small>2015</small><h3>Le début d’une évidence</h3><p>Un pot de départ, quelques mots échangés, et une rencontre qui allait tout changer.</p></div>
+    <div class="st rv"><small>2015 – 2017</small><h3>L’amour sans frontières</h3><p>Madagascar et La Réunion : des milliers de kilomètres, mais des cœurs toujours plus proches.</p></div>
+    <div class="st rv"><small>Janvier 2017</small><h3>Une promesse devant Dieu</h3><p>Deux cœurs, une foi commune et un « oui » pour la vie, sous le regard du Seigneur.</p></div>
+    <div class="verse rv">« J’ai trouvé celui que mon cœur aime. »<div class="small" style="margin-top:4px">Cantique des Cantiques 3:4</div></div>
+    <div class="st rv"><small>2017 · Malaisie</small><h3>Le premier chapitre à deux</h3><p>Un nouveau pays, une nouvelle vie, des rêves à construire.</p></div>
+    <div class="st rv"><small>Sept. – Oct. 2017</small><h3>L’épreuve des retrouvailles</h3><p>Un départ vers la France, une séparation imposée… puis, au bout de l’attente, le bonheur de se retrouver.</p></div>
+    <div class="st rv"><small>Janvier 2018</small><h3>Le plus beau des miracles</h3><p>Une petite prunelle, un immense bonheur : un précieux cadeau qui a donné une nouvelle dimension à cet amour.</p></div>
+    <div class="st rv"><small>2027</small><h3>Dix ans d’amour et de grâce</h3><p>Des épreuves traversées, des promesses tenues, une famille bâtie, et toujours la même flamme. Dix années sous le regard et la protection du Seigneur.</p></div>
+    <div class="verse rv" style="font-size:26px">À Dieu toute la gloire !</div>
+  </section>
+
+  <div class="sep rv"><i></i></div>
+
+  <section class="rv">
+    <h2 class="script">Votre réponse</h2><div class="bar"></div>
+    <div class="card">
+      <div class="lab">Votre nom</div>
+      <input type="text" id="who" autocomplete="name" placeholder="Prénom et nom">
+      <div class="lab">Nombre de personnes</div>
+      <div class="step"><button type="button" id="mn" aria-label="Moins">−</button><b id="cnt">1</b><button type="button" id="pl" aria-label="Plus">+</button></div>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Répondre par WhatsApp</a>
+      <p class="small" style="margin-bottom:0">Merci de répondre avant le 10 janvier 2027.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* reveal */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* countdown */
+var T=new Date(2027,1,6,16,0,0);
+function tick(){var d=Math.max(0,T-new Date()),s=Math.floor(d/1000);
+$('days').textContent=Math.floor(s/86400);
+var p=function(n){return String(n).padStart(2,'0')};
+$('clock').textContent=p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)}
+tick();setInterval(tick,1000);
+/* RSVP */
+var n=1;
+function wa(){var nm=$('who').value.trim()||'—';
+var t='Bonjour Ravo & Zoaly, nous confirmons notre présence à vos 10 ans d’amour et de grâce (6 février 2027).\nNom : '+nm+'\nNombre de personnes : '+n;
+$('wa').href='https://wa.me/33665178940?text='+encodeURIComponent(t)}
+$('mn').onclick=function(){n=Math.max(1,n-1);$('cnt').textContent=n;wa()};
+$('pl').onclick=function(){n=Math.min(20,n+1);$('cnt').textContent=n;wa()};
+$('who').oninput=wa;wa();
+/* dust */
+var c=$('dust'),x=c.getContext('2d'),P=[],W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<45;i++)P.push({x:Math.random()*2000,y:Math.random()*2000,r:Math.random()*2+.6,v:Math.random()*.25+.08,a:Math.random()*.4+.15});
+(function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;p.x+=Math.sin(p.y/60)*.2;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+x.fillStyle='rgba(150,110,60,'+p.a+')';x.beginPath();x.arc(p.x%W,p.y,p.r,0,6.3);x.fill()});requestAnimationFrame(f)})();
+/* music : soft generated pad + arpeggio */
+var ac,master,on=false,timer,step=0;
+var ch=[[293.66,369.99,440,554.37],[246.94,293.66,369.99,440],[392,493.88,587.33,739.99],[220,277.18,329.63,440]];
+function note(f,t,d,g){var o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f;
+v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.05);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+o.connect(v);v.connect(master);o.start(t);o.stop(t+d+.1)}
+function bar(){var c=ch[Math.floor(step/8)%4],t=ac.currentTime+.05,k=step%8;
+if(k===0){c.forEach(function(f){note(f/2,t,5.5,.035)})}
+var seq=[0,1,2,3,2,1,2,3];note(c[seq[k]]*(k%4===3?2:1),t,2.2,.05);step++}
+function start(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.9;
+var dl=ac.createDelay();dl.delayTime.value=.42;var fb=ac.createGain();fb.gain.value=.38;dl.connect(fb);fb.connect(dl);master.connect(dl);dl.connect(ac.destination);master.connect(ac.destination)}
+if(ac.state==='suspended')ac.resume();on=true;bar();timer=setInterval(bar,650);$('mus').style.opacity=1}
+function stop(){on=false;clearInterval(timer);if(ac)ac.suspend();$('mus').style.opacity=.55}
+$('mus').onclick=function(){on?stop():start()};
+var sc=$('silk'),sx=sc.getContext('2d'),SW,SH,t0=0,sdone=false;
+function sr(){SW=sc.width=innerWidth;SH=sc.height=innerHeight}sr();addEventListener('resize',sr);
+function ease(q){return q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2}
+function fold(x,t){return .5*Math.sin(x*.016+t*.5)+.3*Math.sin(x*.037-t*.7+1.3)+.2*Math.sin(x*.081+t*.9+.6)}
+function silk(now){return silk2(now)}
+function silkOld(now){
+var t=now/1000,p=t0?ease(Math.min(1,(now-t0)/4800)):0,k=Math.sin(Math.PI*Math.min(1,p*1.05));
+sx.clearRect(0,0,SW,SH);
+for(var x=0;x<SW;x+=3){
+var f=fold(x,t),s=.5+.5*f,
+hem=SH+40-p*(SH+320)+Math.sin(x*.02+t*2)*26*k+f*90*k;
+if(hem<=0)continue;
+sx.fillStyle='rgba('+Math.round(188+64*s)+','+Math.round(163+83*s)+','+Math.round(128+106*s)+',.84)';
+sx.fillRect(x,0,4,hem);
+if(p>0){sx.fillStyle='rgba(255,252,243,.45)';sx.fillRect(x,hem-12,4,12);sx.fillStyle='rgba(110,80,40,.13)';sx.fillRect(x,hem,4,26)}}
+var g=sx.createLinearGradient(0,0,0,SH);g.addColorStop(0,'rgba(120,90,50,.22)');g.addColorStop(.4,'rgba(120,90,50,0)');sx.fillStyle=g;sx.fillRect(0,0,SW,SH);
+if(p>=1){sdone=true;sc.style.display='none'}}
+(function L(n){silk(n);if(!sdone)requestAnimationFrame(L)})(performance.now());
+function col(s,a){return 'rgba('+Math.round(186+66*s)+','+Math.round(160+86*s)+','+Math.round(124+110*s)+','+a+')'}
+function layer(t,p,k,off,al,w,amp){
+for(var x=-8;x<SW+8;x+=w){
+var f=fold(x*amp+off,t+off*.3),f2=fold(x*amp+off+60,t+off*.3+1.7),
+hem=SH+40-p*(SH+330)+(Math.sin(x*.02+t*2+off)*20+f*100+Math.sin(x*.006+1+off)*55)*k;
+if(hem<=0)continue;
+var bx=x+(SW*.5-x)*.3*k+Math.sin(x*.012+t*.8+off)*12*(.3+k);
+var g=sx.createLinearGradient(0,0,0,hem);
+g.addColorStop(0,col(.5+.5*f,al));g.addColorStop(.55,col(Math.min(1,.5+.25*(f+f2)+.15),al));g.addColorStop(1,col(.5+.5*f2,al));
+sx.fillStyle=g;sx.beginPath();sx.moveTo(x,0);sx.lineTo(x+w+1,0);sx.lineTo(bx+w+1,hem);sx.lineTo(bx,hem);sx.closePath();sx.fill();
+var sp=Math.pow(Math.max(0,f),3);
+if(sp>.02){sx.fillStyle='rgba(255,255,250,'+(sp*.35)+')';sx.fill()}
+if(p>0){sx.fillStyle='rgba(255,252,243,.4)';sx.fillRect(bx,hem-10,w+1,10);sx.fillStyle='rgba(110,80,40,.12)';sx.fillRect(bx,hem,w+1,24)}}}
+function silk2(now){
+var t=now/1000,p=t0?ease(Math.min(1,(now-t0)/5200)):0,k=Math.sin(Math.PI*Math.min(1,p*1.05)),p2=p*.93;
+sx.clearRect(0,0,SW,SH);
+layer(t,p2,Math.sin(Math.PI*p2),37,.55,6,.8);
+layer(t,p,k,0,.82,4,1);
+var g=sx.createLinearGradient(0,0,0,SH);g.addColorStop(0,'rgba(120,90,50,.2)');g.addColorStop(.4,'rgba(120,90,50,0)');sx.fillStyle=g;sx.fillRect(0,0,SW,SH);
+if(p>=1){sdone=true;sc.style.display='none'}}
+function who(){var h=location.hash.slice(1);if(!h)return;try{h=decodeURIComponent(h)}catch(e){}
+h=h.replace(/--/g,'\u0001').replace(/[-_+]+/g,' ').trim().slice(0,60);if(!h)return;
+h=h.split(' ').map(function(w){return w.toLowerCase()==='et'?'et':w.charAt(0).toUpperCase()+w.slice(1)}).join(' ').replace(/\u0001/g,'-');
+$('hl').textContent='Invitation pour';$('hs').textContent=h;$('hs').style.fontSize=h.length>22?'30px':'38px';$('hx').style.display='block';
+$('who').value=h;wa()}
+who();addEventListener('hashchange',who);
+var opened=false;
+$('intro').onclick=function(){if(opened)return;opened=true;t0=performance.now();try{start()}catch(e){}
+$('intro').classList.add('up');
+setTimeout(function(){$('intro').classList.add('gone');document.body.classList.remove('lock');window.scrollTo(0,0)},6000)};
+})();
+</script>
+</body>
+</html>
